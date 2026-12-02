@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    color: #111;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.hover-background {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+}
+
+.hover-background.is-visible {
+    opacity: 1;
+}
+
+.hover-background__rectangle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: max(146.7vw, 98svh);
+    aspect-ratio: 330 / 494;
+    place-items: center;
+    background: #a7a7a7;
+    transform: translate3d(calc(-50% + var(--background-x, 0px)), calc(-50% + var(--background-y, 0px)), 0);
+    will-change: transform;
+}
+
+.hover-background__rectangle .project-star {
+    font-size: clamp(64px, 21vw, 320px);
+}
+
+.landing {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+}
+
+.name {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+    font-size: 35px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.projects {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: min(494px, 32.64vw);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    transform: translateY(-50%);
+}
+
+.projects::-webkit-scrollbar {
+    display: none;
+}
+
+.project-group {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 8.7vw, 160px);
+    width: 100%;
+    height: 100%;
+    padding: 0 clamp(24px, 8.7vw, 160px);
+    scroll-snap-align: start;
+}
+
+.project-placeholder {
+    flex: 0 0 min(330px, 21.8vw);
+    width: min(330px, 21.8vw);
+    aspect-ratio: 330 / 494;
+    background: #bdbdbd;
+}
+
+.project-star {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    color: #444;
+    font-size: clamp(34px, 5vw, 64px);
+}
+
+.project-placeholder--interactive {
+    cursor: crosshair;
+    color: inherit;
+    text-decoration: none;
+}
+
+.detail-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--image-width, min(523px, 90vw));
+    height: var(--image-height, min(773px, 75vh));
+    background: #bdbdbd;
+    transform: translate(-50%, -50%);
+    transition: width 350ms ease, height 350ms ease;
+}
+
+.detail-page {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M2 10h15m-6-6 6 6-6 6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 17 10, pointer;
+}
+
+.detail-page.is-left {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M18 10H3m6-6-6 6 6 6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 3 10, pointer;
+}
+
+.detail-page .navigation a {
+    cursor: pointer;
+}
+
+.navigation {
+    position: absolute;
+    right: 5%;
+    bottom: 2.5%;
+    left: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 35px;
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.navigation a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-numbers {
+    display: flex;
+    gap: clamp(12px, 2vw, 30px);
+}
+
+@media (max-width: 700px) {
+    .name {
+        top: 14px;
+        font-size: clamp(26px, 7vw, 35px);
+    }
+
+    .projects {
+        height: min(494px, 95.7vw);
+    }
+
+    .project-group {
+        gap: 10vw;
+        padding: 0 10vw;
+    }
+
+    .project-placeholder {
+        flex-basis: min(330px, 20vw);
+        width: min(330px, 20vw);
+    }
+
+    .navigation {
+        right: 8%;
+        left: 8%;
+        bottom: 2.5%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 20px;
+        font-size: clamp(24px, 7vw, 35px);
+    }
+}
+
